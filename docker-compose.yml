@@ -1,0 +1,22 @@
+services:
+  backend1:
+    build: .
+    command: ["/app/bin/echo_backend", "--host", "0.0.0.0", "--port", "9001"]
+
+  backend2:
+    build: .
+    command: ["/app/bin/echo_backend", "--host", "0.0.0.0", "--port", "9002"]
+
+  backend3:
+    build: .
+    command: ["/app/bin/echo_backend", "--host", "0.0.0.0", "--port", "9003"]
+
+  proxy:
+    build: .
+    depends_on:
+      - backend1
+      - backend2
+      - backend3
+    command: ["/app/bin/pulseproxy", "/app/config/docker-proxy.conf"]
+    ports:
+      - "7000:7000"
